@@ -1,0 +1,167 @@
+# =============================================================================
+# Optimization Theory Deep Dive — .gitignore
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / SciPy / PyTorch cache ────────────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.safetensors
+
+# Framework caches (PyTorch, K-FAC, second-order methods)
+.torch_cache/
+.kfac_cache/
+
+# HuggingFace / datasets cache
+.cache/huggingface/
+datasets_cache/
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 이미지 파일 (각 챕터의 시각화 결과물)
+# Ch1: GD trajectory·descent lemma 검증, Ch2: SGD 수렴 곡선,
+# Ch3: Rosenbrock momentum·NAG 궤적, Ch4: Adam 반례·optimizer 비교,
+# Ch5: Loss landscape 2D·saddle 분포, Ch6: LR warmup·cosine curve,
+# Ch7: Edge-of-Stability sharpness dynamics·K-FAC 수렴
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+
+# 훈련 결과 / 체크포인트
+results/
+outputs/
+logs/
+checkpoints/
+runs/
+wandb/
+mlruns/
+tensorboard/
+*.log
+*.csv
+*.h5
+*.hdf5
+
+# 재현 실험 산출물
+reproductions/nesterov1983/*.npz
+reproductions/duchi2011/*.npz
+reproductions/kingma2014/*.npz
+reproductions/reddi2018/*.npz
+reproductions/loshchilov2017/*.npz
+reproductions/li2018/*.pt
+reproductions/cohen2021/*.pt
+reproductions/martens2015/*.pt
+
+# 다운로드된 데이터셋 (CIFAR, MNIST 등 — landscape·warmup 실험용)
+data/
+datasets/
+!data/.gitkeep
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+# JetBrains (PyCharm, IntelliJ)
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Vim / Emacs
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+
+# ── Miscellaneous ────────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+*.mo
+*.pot
