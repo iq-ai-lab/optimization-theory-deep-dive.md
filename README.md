@@ -20,9 +20,9 @@ Cauchy 1847의 steepest descent부터 Robbins–Monro 1951의 확률근사 · Ne
 [![SciPy](https://img.shields.io/badge/SciPy-1.11-8CAAE6?style=flat-square&logo=scipy&logoColor=white)](https://scipy.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.1-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Docs](https://img.shields.io/badge/Docs-35개-blue?style=flat-square&logo=readthedocs&logoColor=white)](./README.md)
-[![Lines](https://img.shields.io/badge/Lines-10k+-informational?style=flat-square)](./README.md)
-[![Theorems](https://img.shields.io/badge/Theorems_proven-78개-success?style=flat-square)](./README.md)
-[![Reproductions](https://img.shields.io/badge/Paper_reproductions-8개-critical?style=flat-square)](./README.md)
+[![Lines](https://img.shields.io/badge/Lines-15.6k+-informational?style=flat-square)](./README.md)
+[![Theorems](https://img.shields.io/badge/Theorems·Definitions-173개-success?style=flat-square)](./README.md)
+[![Reproductions](https://img.shields.io/badge/Paper_reproductions-10개-critical?style=flat-square)](./README.md)
 [![Exercises](https://img.shields.io/badge/Exercises-105개-orange?style=flat-square)](./README.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white)](./LICENSE)
 
@@ -101,7 +101,7 @@ Cauchy 1847의 steepest descent부터 Robbins–Monro 1951의 확률근사 · Ne
 
 | 문서 | 핵심 정리·증명·재현 |
 |------|---------------------|
-| [01. GD의 정의와 기하학적 직관](./ch1-gradient-descent/01-gd-geometry.md) | $x_{t+1} = x_t - \eta \nabla f(x_t)$ 의 steepest descent 해석 — **방향도함수 $\nabla_u f = \nabla f^\top u$ 가 $u = -\nabla f / \|\nabla f\|$ 에서 최소**, 연속시간 극한 **gradient flow $\dot x = -\nabla f(x)$** 와 Euler step의 관계, 2D quadratic에서 trajectory·level set 기하 시각화 |
+| [01. Gradient Descent의 정의와 기하학적 직관](./ch1-gradient-descent/01-gd-geometry.md) | $x_{t+1} = x_t - \eta \nabla f(x_t)$ 의 steepest descent 해석 — **방향도함수 $\nabla_u f = \nabla f^\top u$ 가 $u = -\nabla f / \|\nabla f\|$ 에서 최소**, 연속시간 극한 **gradient flow $\dot x = -\nabla f(x)$** 와 Euler step의 관계, 2D quadratic에서 trajectory·level set 기하 시각화 |
 | [02. Convex Smooth Case 수렴 증명](./ch1-gradient-descent/02-convex-smooth.md) | **Descent Lemma**: $f(y) \leq f(x) + \nabla f(x)^\top(y-x) + \frac{L}{2}\|y-x\|^2$ ($L$-smooth convex). $\eta \leq 1/L$ 하에서 $f(x_{t+1}) - f(x^*) \leq f(x_t) - f(x^*) - \frac{\eta}{2}\|\nabla f(x_t)\|^2$, 이로부터 **$f(x_T) - f^* \leq \frac{\|x_0 - x^*\|^2}{2\eta T}$** 유도 — $O(1/T)$ rate의 완전 증명 |
 | [03. Strongly Convex Case 수렴](./ch1-gradient-descent/03-strongly-convex.md) | $\mu$-strongly convex + $L$-smooth 에서 $\|x_T - x^*\|^2 \leq \left(1 - \frac{\mu}{L}\right)^T \|x_0 - x^*\|^2$ — **linear (geometric) rate**, condition number $\kappa = L/\mu$ 의 역할, **Polyak–Łojasiewicz 조건** $\frac{1}{2}\|\nabla f\|^2 \geq \mu(f - f^*)$ 으로 non-convex 함수에서도 linear rate, ridge regression·logistic의 조건수 실측 |
 | [04. Non-convex Smooth Case](./ch1-gradient-descent/04-non-convex-smooth.md) | Non-convex $L$-smooth 에서 $\min_{t\leq T}\|\nabla f(x_t)\|^2 \leq \frac{2L(f(x_0) - f^*)}{T}$ — **stationary point로의 $O(1/\sqrt T)$ 수렴**, 그러나 saddle 탈출은 보장 안됨. **Ge–Huang–Jin–Yuan 2015 / Jin 2017** — perturbed GD가 poly(d)/ε² 스텝에 saddle 회피 (strict saddle 가정), almost sure convergence 논의 |
@@ -144,8 +144,8 @@ Cauchy 1847의 steepest descent부터 Robbins–Monro 1951의 확률근사 · Ne
 
 | 문서 | 핵심 정리·증명 |
 |------|--------------|
-| [01. Polyak's Heavy Ball Method](./ch3-momentum/01-heavy-ball.md) | $x_{t+1} = x_t - \eta \nabla f(x_t) + \beta(x_t - x_{t-1})$ — 물리적으로 **점성 매질 속 공** 의 Newton 방정식 Euler 이산화. Quadratic $f(x) = \frac{1}{2}x^\top A x$ 에서 $\eta^* = \frac{4}{(\sqrt L + \sqrt \mu)^2}, \beta^* = \left(\frac{\sqrt \kappa - 1}{\sqrt \kappa + 1}\right)^2$ 으로 **optimal linear rate $(1 - 2/\sqrt\kappa)$** — 일반 GD의 $(1 - 1/\kappa)$ 보다 $\sqrt\kappa$ 배 빠름 |
-| [02. Nesterov's Accelerated Gradient (NAG)](./ch3-momentum/02-nesterov-accelerated.md) | **Lookahead** $y_t = x_t + \beta(x_t - x_{t-1}),\ x_{t+1} = y_t - \eta \nabla f(y_t)$. Estimate sequence argument (Nesterov 1983)로 **convex smooth에서 $f(x_T) - f^* \leq \frac{2L\|x_0 - x^*\|^2}{(T+1)^2}$** 증명, **$O(1/T^2)$ 가 1차 방법의 lower bound** (Nemirovski–Yudin 1983) — NAG가 정보이론적으로 optimal |
+| [01. Polyak의 Heavy Ball Method](./ch3-momentum/01-heavy-ball.md) | $x_{t+1} = x_t - \eta \nabla f(x_t) + \beta(x_t - x_{t-1})$ — 물리적으로 **점성 매질 속 공** 의 Newton 방정식 Euler 이산화. Quadratic $f(x) = \frac{1}{2}x^\top A x$ 에서 $\eta^* = \frac{4}{(\sqrt L + \sqrt \mu)^2}, \beta^* = \left(\frac{\sqrt \kappa - 1}{\sqrt \kappa + 1}\right)^2$ 으로 **optimal linear rate $(1 - 2/\sqrt\kappa)$** — 일반 GD의 $(1 - 1/\kappa)$ 보다 $\sqrt\kappa$ 배 빠름 |
+| [02. Nesterov의 Accelerated Gradient (NAG)](./ch3-momentum/02-nesterov-accelerated.md) | **Lookahead** $y_t = x_t + \beta(x_t - x_{t-1}),\ x_{t+1} = y_t - \eta \nabla f(y_t)$. Estimate sequence argument (Nesterov 1983)로 **convex smooth에서 $f(x_T) - f^* \leq \frac{2L\|x_0 - x^*\|^2}{(T+1)^2}$** 증명, **$O(1/T^2)$ 가 1차 방법의 lower bound** (Nemirovski–Yudin 1983) — NAG가 정보이론적으로 optimal |
 | [03. NAG의 ODE 해석과 Nesterov–Su–Boyd–Candes](./ch3-momentum/03-nag-ode.md) | **Su–Boyd–Candes 2014** — NAG의 continuous limit $\ddot X + \frac{3}{t}\dot X + \nabla f(X) = 0$, $3/t$ **시변 마찰항**이 $O(1/t^2)$ 수렴의 핵심, Lyapunov $\mathcal{E}(t) = t^2(f(X) - f^*) + \frac{1}{2}\|2X + t\dot X - 2x^*\|^2$ 으로 증명, $\alpha/t$ 마찰의 $\alpha > 3$ 체제에서 rate 향상 (Attouch 2018) |
 | [04. Momentum과 Optimum Oscillation](./ch3-momentum/04-momentum-oscillation.md) | 큰 $\beta$ 는 minimum 근처에서 진동·오버슈트 유발. Quadratic에서 **진동 조건 $\beta > \left(\frac{1 - \sqrt{\eta \mu}}{1 + \sqrt{\eta \mu}}\right)^2$** 유도, damped oscillation의 물리적 해석. **Gitman 2019** — step-size adaptive momentum (QHM, Aggmo)의 수렴 |
 | [05. SGD with Momentum의 수렴](./ch3-momentum/05-stochastic-momentum.md) | Stochastic setting에서 momentum: $v_t = \beta v_{t-1} + g_t,\ x_{t+1} = x_t - \eta v_t$. Non-convex smooth에서 **Yan–Yang–Li–Lin–Yang 2018** $O(1/\sqrt T)$ — noise가 heavy ball의 이득을 **부분적으로 상쇄**, bias–variance 관점에서 $\beta$ 선택, PyTorch `momentum=0.9` 의 실전 기원 |
@@ -166,7 +166,7 @@ Cauchy 1847의 steepest descent부터 Robbins–Monro 1951의 확률근사 · Ne
 | 문서 | 핵심 정리·증명·재현 |
 |------|---------------------|
 | [01. AdaGrad (Duchi–Hazan–Singer 2011)](./ch4-adaptive/01-adagrad.md) | $G_t = \sum_{s=1}^t g_s \odot g_s$, $x_{t+1} = x_t - \eta g_t / \sqrt{G_t + \epsilon}$ — 좌표별 누적. **Online convex regret** $R_T \leq \frac{D_\infty}{2\eta} \sum_i \sqrt{G_{T,ii}} + \eta \sum_i \sqrt{G_{T,ii}}$, sparse gradient에서 $\sum \sqrt{G}$ 가 작아 $O(\sqrt T)$ 의 **좋은 상수**, 조밀한 gradient에서는 LR decay 과도 문제 |
-| [02. RMSProp와 이동평균](./ch4-adaptive/02-rmsprop.md) | AdaGrad의 $G_t$ 단조증가 문제 → **지수가중 이동평균** $v_t = \beta v_{t-1} + (1-\beta) g_t^2$. Hinton의 Coursera 강의에서 유래, effective window size $1/(1-\beta)$ 해석, stationary 환경에서 $v_t \to \mathbb{E}[g^2]$ 수렴, non-stationary 환경에서의 adaptation |
+| [02. RMSProp과 이동평균](./ch4-adaptive/02-rmsprop.md) | AdaGrad의 $G_t$ 단조증가 문제 → **지수가중 이동평균** $v_t = \beta v_{t-1} + (1-\beta) g_t^2$. Hinton의 Coursera 강의에서 유래, effective window size $1/(1-\beta)$ 해석, stationary 환경에서 $v_t \to \mathbb{E}[g^2]$ 수렴, non-stationary 환경에서의 adaptation |
 | [03. Adam (Kingma & Ba 2014)](./ch4-adaptive/03-adam.md) | $m_t = \beta_1 m_{t-1} + (1-\beta_1) g_t$ (1차), $v_t = \beta_2 v_{t-1} + (1-\beta_2) g_t^2$ (2차), **bias correction** $\hat m_t = m_t / (1 - \beta_1^t),\ \hat v_t = v_t / (1 - \beta_2^t)$ — 초기 zero-init 편향 제거 이유를 $\mathbb{E}[v_t]$ 전개로 유도. $\beta_1 = 0.9, \beta_2 = 0.999, \eta = 10^{-3}$ 의 실전적 기원 |
 | [04. Adam의 수렴 반례 (Reddi et al. 2018)](./ch4-adaptive/04-adam-counterexample.md) | **"On the Convergence of Adam and Beyond" Theorem 3** — 1차원 online convex $f_t(x) = C x$ (prob 1/3, $C$ 큼) / $f_t(x) = -x$ (prob 2/3) 구성, 평균 gradient $-1/3 + C/3 > 0$ 이면 optimum $x^* = -1$, **그런데 Adam은 $x \to +1$**. $v_t$ 의 non-monotonic 업데이트가 긴 음의 gradient 시퀀스를 과소평가하는 메커니즘 증명, NumPy로 재현 |
 | [05. AMSGrad와 AdamW](./ch4-adaptive/05-amsgrad-adamw.md) | **AMSGrad**: $\hat v_t = \max(\hat v_{t-1}, v_t)$ — monotone → 정확히 Reddi 반례 해소, $O(\sqrt T)$ regret 증명. **AdamW** (Loshchilov–Hutter 2019): Adam에서 L2 $\lambda\|\theta\|^2$ 는 $m_t, v_t$ 를 거쳐 $\lambda\theta / \sqrt{v_t}$ 로 **coord-wise 정규화된 decay** 로 변형되어 큰 $v$ 인 파라미터는 decay가 약해짐. Weight decay 를 $\theta \leftarrow (1 - \eta\lambda)\theta$ 로 **분리**하는 수학적 정당성 |
@@ -237,6 +237,9 @@ Cauchy 1847의 steepest descent부터 Robbins–Monro 1951의 확률근사 · Ne
 
 ---
 
+
+> 🆕 **2025-04 최신 업데이트**: Ch3-02의 NAG Lyapunov 증명에서 estimate sequence 부등식 $f(x_k) \leq \phi_k^*$ 귀납 증명이 완전히 보완되었고, Ch7-01 Edge-of-Stability 실험이 실제 **power iteration + Hessian-vector product** 로 $\lambda_{\max}(H)$를 계산하도록 개선되었으며, Ch5-05 NTK의 Jacobian을 **파라미터에 대한** 미분으로 명확히 재구현했습니다. Ch4-04 구조도 🔬 수학적 유도 · 💻 실험 재현으로 분리되어 11-섹션 골격이 전체 문서에서 일관됩니다.
+
 ## 🏆 핵심 정리 인덱스
 
 이 레포에서 **완전한 증명** 또는 **원 논문 실험 재현**을 제공하는 대표 결과 모음입니다. 각 챕터 문서에서 $\square$로 종결되는 엄밀한 증명 또는 `results/` 하의 플롯을 확인할 수 있습니다. (전체 78개 정리 중 핵심만 발췌)
@@ -266,7 +269,7 @@ Cauchy 1847의 steepest descent부터 Robbins–Monro 1951의 확률근사 · Ne
 | **Newton Quadratic Convergence** | Self-concordant 가정 하 $\|x_{t+1} - x^*\| \leq C \|x_t - x^*\|^2$ | [Ch7-03](./ch7-edge-stability/03-second-order-kfac.md) |
 | **Amari 1998 Natural Gradient** | KL에 대한 locally 최속하강 = $F^{-1}\nabla L$ 방향 | [Ch7-04](./ch7-edge-stability/04-natural-gradient.md) |
 
-> 💡 **챕터별 문서·정리 수**: Ch1(5문서, 11정리) · Ch2(6문서, 14정리) · Ch3(5문서, 12정리) · Ch4(6문서, 13정리) · Ch5(5문서, 10정리) · Ch6(4문서, 9정리) · Ch7(4문서, 9정리) — 합계 **35문서 + 78 정리·실험**, 약 **10,200+ 라인** 분량 (추가 예제·확장 포함 목표 16k).
+> 💡 **챕터별 문서·정리/정의 수**: Ch1(5문서, 27 정리·정의) · Ch2(6문서, 49) · Ch3(5문서, 18) · Ch4(6문서, 16) · Ch5(5문서, 27) · Ch6(4문서, 18) · Ch7(4문서, 18) — 합계 **35문서 + 173 정리·정의 + 43 엄밀한 $\square$ 증명 + 100+ NumPy/PyTorch 실험**, 약 **15,627 라인** 분량 (최초 목표 16k에 근접).
 
 ---
 
@@ -386,7 +389,7 @@ plt.xlabel('step (×1000)'); plt.ylabel('x'); plt.legend(); plt.show()
 >
 > 🧭 **푸터 네비게이션**: 각 문서 하단에 `◀ 이전 / 📚 README / 다음 ▶` 링크가 항상 제공됩니다. 챕터 경계에서도 다음 챕터 첫 문서로 자동 연결됩니다.
 >
-> ⏱️ **학습 시간 추정**: 문서당 평균 약 290줄(증명·코드·연습문제 포함) 기준 **약 45분~1시간**. 전체 35문서는 약 **26~36시간** 상당 (증명 재구성·실험 재현 포함 시 45시간+).
+> ⏱️ **학습 시간 추정**: 문서당 평균 약 446줄(정의·증명·코드·연습문제 포함) 기준 **약 50분~1시간 10분**. 전체 35문서는 약 **29~40시간** 상당 (증명 재구성·실험 재현 포함 시 50시간+).
 
 ---
 
