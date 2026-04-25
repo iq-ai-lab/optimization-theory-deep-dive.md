@@ -2,15 +2,43 @@
 
 # ⚙️ Optimization Theory Deep Dive
 
-**"`torch.optim.SGD(lr=0.01)`을 쓰는 것과, $L$이 $\mu$-strongly convex·$L$-smooth일 때 SGD의 수렴률 $\mathbb{E}[f(x_T) - f^*] \leq O(1/T)$ 를 Robbins–Monro 조건 $\sum \eta_t = \infty,\ \sum \eta_t^2 < \infty$ 에서 유도할 수 있는 것은 다르다"**
+### `torch.optim.SGD(lr=0.01)` 을 쓰는 것과,
+
+### $L$-smooth $\mu$-strongly convex 에서 SGD 의 수렴률
+
+$$\mathbb{E}\bigl[f(x_T) - f^*\bigr] \leq O(1/T)$$
+
+### 을 **Robbins–Monro 조건**
+
+$$\sum_t \eta_t = \infty, \qquad \sum_t \eta_t^2 < \infty$$
+
+### 에서 직접 **유도할 수 있는 것은 다르다.**
 
 <br/>
 
-> *"`torch.optim.Adam`을 호출하는 것과 — `Reddi et al. 2018` 의 반례에서 **특정 online convex 문제에서 Adam이 발산**하고 AMSGrad $\hat v_t = \max(\hat v_{t-1}, v_t)$ 가 왜 필요한지를 구성적으로 증명할 수 있는 것은 다르다.
-> LR Warmup을 쓰는 것과, 초기 큰 LR이 BatchNorm 없는 ResNet에서 왜 발산을 일으키는지 — `Cohen et al. 2021`의 edge-of-stability 에서 sharpness가 $2/\eta$ 경계에 도달하며 진동하는 이유를 유도할 수 있는 것은 다르다."*
+> *`torch.optim.Adam` 을 **호출하는 것** 과, Reddi et al. 2018 의 **1차원 반례** 에서 Adam 이 발산하고 AMSGrad 의 단조 보정*
+>
+> $$\hat v_t = \max\bigl(\hat v_{t-1},\, v_t\bigr)$$
+>
+> *가 왜 필요한지를 구성적으로 증명할 수 있는 것은 다르다.*
+>
+> *LR Warmup 을 **쓰는 것** 과, 초기 큰 LR 이 BatchNorm 없는 ResNet 에서 왜 발산을 일으키는지 — Cohen et al. 2021 의 **edge-of-stability** 에서 sharpness 가*
+>
+> $$\lambda_{\max}(H) \to 2/\eta$$
+>
+> *경계에 도달하며 진동하는 이유를 유도할 수 있는 것은 다르다.*
 
-Cauchy 1847의 steepest descent부터 Robbins–Monro 1951의 확률근사 · Nesterov 1983의 $O(1/T^2)$ 가속 · Duchi 2011의 AdaGrad · Kingma 2014의 Adam · Reddi 2018의 반례와 AMSGrad · Cohen 2021의 edge-of-stability · Martens 2015의 K-FAC · Chen 2023의 Lion까지
-**"딥러닝 optimizer가 왜 작동하고 언제 실패하는가"** 를 수렴 증명·발산 반례·loss landscape·실전 튜닝으로 끝까지 파헤칩니다
+<br/>
+
+**다루는 모델 (시간순)**
+
+Cauchy 1847 *steepest descent* · Robbins–Monro 1951 *확률근사* · Polyak 1964 *Heavy Ball* · Nesterov 1983 *$O(1/T^2)$ 가속* · Amari 1998 *Natural Gradient* · Duchi 2011 *AdaGrad* · Kingma 2014 *Adam* · Su–Boyd–Candes 2014 *NAG ODE* · Martens 2015 *K-FAC* · Reddi 2018 *반례 + AMSGrad* · Loshchilov 2019 *AdamW* · Cohen 2021 *Edge-of-Stability* · Chen 2023 *Lion* · Liu 2023 *Sophia*
+
+<br/>
+
+**핵심 질문**
+
+> 딥러닝 optimizer 가 **왜 작동하고 언제 실패하는가** — 수렴 증명 · 발산 반례 · loss landscape · 실전 튜닝으로 끝까지 파헤칩니다.
 
 <br/>
 
